@@ -167,57 +167,27 @@ footer{background:var(--ink);color:#8b95a1;border-top:1px solid #2a2f36;padding:
   .topnav a:hover{color:var(--ink)}
 }
 
-/* micro-interactions */
+/* header controls */
 .top-actions{display:flex;align-items:center;gap:14px;position:relative}
 .icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:transform 160ms var(--ease-out)}
 .icon-btn:active{transform:scale(.94)}
 .icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
-.search-box{display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;overflow:hidden;width:44px;height:44px;transition:width 320ms var(--ease-out)}
-.search-box.open{width:min(280px,52vw)}
-.search-box input{border:none;outline:none;background:none;font:inherit;font-weight:600;width:100%;padding:0 4px 0 16px;opacity:0;transition:opacity 200ms var(--ease-out)}
-.search-box.open input{opacity:1}
-.search-box button{flex:none;width:42px;height:42px;border:none;background:none;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
-.search-box button svg{display:block;width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;flex:none}
-.menu-pop{position:absolute;top:56px;right:0;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 48px rgba(20,22,26,.16);padding:10px;min-width:230px;transform-origin:top right;transform:scale(.9) translateY(-6px);opacity:0;pointer-events:none;transition:transform 200ms var(--ease-out),opacity 160ms var(--ease-out);z-index:60}
-.menu-pop.open{transform:none;opacity:1;pointer-events:auto}
+.menu-pop{position:absolute;top:56px;right:0;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 48px rgba(20,22,26,.16);padding:10px;width:min(260px,calc(100vw - 44px));display:none;z-index:60}
+.menu-pop.open{display:block}
 .menu-pop a{display:block;padding:12px 14px;border-radius:12px;font-weight:700}
 .menu-pop a:hover{background:var(--paper)}
-.magnetic{will-change:transform}
-.hero-photo{perspective:900px}
-.hero-photo img{transition:transform 300ms var(--ease-out);will-change:transform}
-.heart-btn{display:inline-flex;align-items:center;gap:9px;background:none;border:none;cursor:pointer;font-weight:800;color:var(--ink);padding:4px 2px}
-.heart-btn svg{width:26px;height:26px}
-.heart-btn .heart-outline{fill:none;stroke:var(--ink);stroke-width:1.8}
-.heart-btn .heart-liquid{fill:var(--orange)}
-.heart-btn.saved{color:var(--orange-dark)}
 .toggle-row{display:flex;align-items:center;gap:16px;margin-top:36px;font-weight:750;font-size:1.05rem}
 .toggle-row small{display:block;color:var(--muted);font-weight:600}
 .switch{flex:none;width:64px;height:38px;border-radius:999px;border:2px solid var(--ink);background:#fff;cursor:pointer;position:relative;padding:0}
 .switch .knob{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:var(--ink);transition:transform 260ms var(--ease-out),background 200ms var(--ease-out)}
 .switch[aria-checked="true"]{background:var(--orange);border-color:var(--orange)}
 .switch[aria-checked="true"] .knob{transform:translateX(26px);background:#fff}
-.switch.squash .knob{animation:squash 340ms var(--ease-out)}
-@keyframes squash{0%{scale:1 1}35%{scale:1.45 .62}65%{scale:.82 1.18}100%{scale:1 1}}
 .pills{position:relative;display:inline-flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;margin-top:38px;flex-wrap:wrap}
-.pill-glider{position:absolute;top:5px;left:0;height:calc(100% - 10px);background:var(--ink);border-radius:999px;transition:transform 300ms var(--ease-out),width 300ms var(--ease-out)}
-.pill{position:relative;z-index:1;border:none;background:none;cursor:pointer;font-weight:800;padding:10px 20px;border-radius:999px;color:var(--muted);transition:color 200ms var(--ease-out)}
-.pill.active{color:#fff}
+.pill{border:none;background:none;cursor:pointer;font-weight:800;padding:10px 20px;border-radius:999px;color:var(--muted)}
+.pill.active{background:var(--ink);color:#fff}
+.svc-search{display:block;width:min(440px,100%);margin-top:34px;padding:15px 20px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-weight:600}
+.svc-search::placeholder{color:var(--muted)}
 .svc.hide{display:none}
-.skeleton{display:none;gap:14px}
-.skeleton.on{display:grid}
-.skeleton i{display:block;border-radius:10px;background:linear-gradient(100deg,#31424f 40%,#42586a 50%,#31424f 60%);background-size:200% 100%;animation:shimmer 900ms linear infinite}
-.skeleton i:nth-child(1){height:34px;width:62%}
-.skeleton i:nth-child(2){height:18px;width:94%}
-.skeleton i:nth-child(3){height:18px;width:78%}
-@keyframes shimmer{from{background-position:180% 0}to{background-position:-20% 0}}
-.progress-btn{position:relative;overflow:hidden;border:none;cursor:pointer}
-.progress-btn .fill{position:absolute;inset:0;background:var(--green);transform:scaleX(0);transform-origin:left}
-.progress-btn .label{position:relative;z-index:1}
-.progress-btn.loading .fill{transition:transform 750ms var(--ease-out);transform:scaleX(1)}
-.hold-btn{position:relative;overflow:hidden;border:none;cursor:pointer;background:#fff;color:var(--orange-dark)}
-.hold-btn .fill{position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--hold,0));transform-origin:left}
-.hold-btn .label{position:relative;z-index:1;transition:color 150ms var(--ease-out)}
-.hold-btn.holding .label{color:#fff}
 @media(max-width:640px){.top-call{display:none}}
 
 /* status light, social, satellite map */
@@ -249,12 +219,11 @@ html[data-theme="dark"]{
 html[data-theme="dark"] body{background:var(--paper);color:var(--ink)}
 html[data-theme="dark"] .topbar{background:rgba(11,15,23,.92)}
 html[data-theme="dark"] .icon-btn,
-html[data-theme="dark"] .search-box,
 html[data-theme="dark"] .menu-pop,
 html[data-theme="dark"] .pills,
 html[data-theme="dark"] .socials a,
 html[data-theme="dark"] .switch{background:var(--surface);color:var(--ink)}
-html[data-theme="dark"] .search-box input{color:var(--ink)}
+html[data-theme="dark"] .svc-search{background:var(--surface);color:var(--ink)}
 html[data-theme="dark"] .menu-pop a:hover{background:#1a2436}
 html[data-theme="dark"] .sym.active,
 html[data-theme="dark"] .sym:hover{background:var(--surface)}
@@ -264,13 +233,11 @@ html[data-theme="dark"] .hero-sub{color:#c6d0dd}
 html[data-theme="dark"] .svc-body p{color:#c6d0dd}
 html[data-theme="dark"] .btn-line{border-color:var(--ink);color:var(--ink)}
 html[data-theme="dark"] .btn-ink{background:var(--ink);color:#0b0f17}
-html[data-theme="dark"] .pill-glider{background:var(--ink)}
 html[data-theme="dark"] .pill.active{color:#0b0f17}
 html[data-theme="dark"] .closing{background:#070b12}
 html[data-theme="dark"] footer{background:#070b12}
-html[data-theme="dark"] .heart-btn .heart-outline{stroke:var(--ink)}
 html[data-theme="dark"] .map-frame{box-shadow:0 24px 48px rgba(0,0,0,.45)}
-body,.topbar,.visit,.menu-pop,.pills,.socials a,.icon-btn,.search-box{transition:background-color 260ms var(--ease-out),color 260ms var(--ease-out),border-color 260ms var(--ease-out)}
+body,.topbar,.visit,.menu-pop,.pills,.socials a,.icon-btn{transition:background-color 260ms var(--ease-out),color 260ms var(--ease-out),border-color 260ms var(--ease-out)}
 /* tablet */
 @media(max-width:1080px){
   .hero{grid-template-columns:1fr 1fr}
@@ -281,7 +248,6 @@ body,.topbar,.visit,.menu-pop,.pills,.socials a,.icon-btn,.search-box{transition
 @media(max-width:900px){
   .hero{grid-template-columns:1fr}
   .top-actions{gap:9px}
-  .search-box.open{width:min(220px,44vw)}
   .pills{display:flex;width:100%;overflow-x:auto;scrollbar-width:none}
   .pills::-webkit-scrollbar{display:none}
   .pill{white-space:nowrap;padding:11px 18px}
@@ -289,10 +255,14 @@ body,.topbar,.visit,.menu-pop,.pills,.socials a,.icon-btn,.search-box{transition
   .result{padding:28px}
 }
 @media(max-width:640px){
-  .logo{font-size:.98rem}
+  .wrap{padding:0 18px}
+  .logo{font-size:.98rem;white-space:nowrap}
+  .topbar-in{gap:10px}
+  .cta-row .btn{flex:1 1 100%;justify-content:center;text-align:center}
+  .toggle-row{align-items:flex-start}
+  .emergency{padding:64px 0}
+  .closing{padding:72px 0}
   .icon-btn{width:42px;height:42px}
-  .search-box{width:42px;height:42px}
-  .search-box.open{width:min(190px,42vw)}
   .hero h1{font-size:clamp(2.6rem,13vw,3.6rem)}
   .cta-row .btn{padding:16px 24px}
   .socials a{width:50px;height:50px}
@@ -317,10 +287,6 @@ body,.topbar,.visit,.menu-pop,.pills,.socials a,.icon-btn,.search-box{transition
       <a href="#besok">Öppettider</a>
     </nav>
     <div class="top-actions">
-      <div class="search-box" id="search-box">
-        <input id="search-input" type="search" placeholder="Sök tjänst, t.ex. bromsar" aria-label="Sök bland tjänsterna">
-        <button id="search-btn" type="button" aria-label="Sök"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
-      </div>
       <button class="icon-btn theme-btn" id="theme-btn" type="button" aria-label="Mörkt läge" aria-pressed="false">
         <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
         <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
@@ -349,21 +315,13 @@ body,.topbar,.visit,.menu-pop,.pills,.socials a,.icon-btn,.search-box{transition
       </h1>
       <p class="hero-sub">Bilservice, bromsar och datordiagnostik på Krusegatan i Malmö. Stannar bilen helt finns nödbogsering dygnet runt.</p>
       <div class="cta-row">
-        <a class="btn btn-orange magnetic" id="hero-call" href="tel:+46730275214">Ring 073-027 52 14</a>
+        <a class="btn btn-orange" href="tel:+46730275214">Ring 073-027 52 14</a>
         <a class="btn btn-line" href="#fel">Vad är fel på bilen?</a>
       </div>
       <p class="trust">
         <span><b>4,8</b> på Google</span>
         <span>Krusegatan 28, Malmö</span>
         <span>Nödbogsering <b>dygnet runt</b></span>
-        <button class="heart-btn" id="heart-btn" type="button" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <defs><clipPath id="heart-clip"><rect id="heart-level" x="0" y="24" width="24" height="24"/></clipPath></defs>
-            <path class="heart-liquid" clip-path="url(#heart-clip)" d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4 1 4.4 2.5C13 6 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/>
-            <path class="heart-outline" d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4 1 4.4 2.5C13 6 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/>
-          </svg>
-          <span id="heart-label">Spara verkstaden</span>
-        </button>
       </p>
     </div>
     <figure class="hero-photo">
@@ -382,13 +340,12 @@ body,.topbar,.visit,.menu-pop,.pills,.socials a,.icon-btn,.search-box{transition
       <div class="fel-grid">
         <div class="sym-list" id="symptoms"></div>
         <div class="result" id="result">
-          <div class="skeleton" id="result-skeleton" aria-hidden="true"><i></i><i></i><i></i></div>
           <div id="result-content">
             <h3 id="result-title">Börja till vänster</h3>
             <p id="result-text">Tryck på det fel som liknar ditt. Här får du veta vad verkstaden gör åt det och hur du når dem snabbast.</p>
             <div class="cta-row">
               <a class="btn btn-orange" href="tel:+46730275214">Ring verkstaden</a>
-              <button class="btn btn-line progress-btn" id="send-btn" type="button"><span class="fill"></span><span class="label" id="send-label">Skicka felet via SMS</span></button>
+              <button class="btn btn-line" id="send-btn" type="button">Skicka felet via SMS</button>
             </div>
           </div>
         </div>
@@ -400,8 +357,8 @@ body,.topbar,.visit,.menu-pop,.pills,.socials a,.icon-btn,.search-box{transition
     <div class="wrap">
       <h2 class="sec-title">Det här görs på Krusegatan 28</h2>
       <p class="sec-lead">Tjänsterna är verkstadens egna. Priser sätts efter felet, så ring och beskriv problemet och få besked om nästa steg innan arbetet börjar.</p>
+      <input class="svc-search" id="search-input" type="search" placeholder="Sök tjänst, t.ex. bromsar" aria-label="Sök bland tjänsterna">
       <div class="pills" id="svc-pills">
-        <span class="pill-glider" id="pill-glider"></span>
         <button class="pill active" type="button" data-filter="alla">Alla</button>
         <button class="pill" type="button" data-filter="diagnostik">Diagnostik</button>
         <button class="pill" type="button" data-filter="bromsar">Bromsar</button>
@@ -415,7 +372,7 @@ body,.topbar,.visit,.menu-pop,.pills,.socials a,.icon-btn,.search-box{transition
     <div class="wrap">
       <h2>Stannar bilen klockan tre på natten?</h2>
       <p>Nödbogsering finns dygnet runt, även när verkstaden är stängd. Ett samtal, så ordnas bogsering till Krusegatan 28.</p>
-      <button class="btn hold-btn" id="hold-btn" type="button"><span class="fill"></span><span class="label" id="hold-label">Håll inne för att ringa nödbogseringen</span></button>
+      <a class="btn btn-white" href="tel:+46730275214">Ring nödbogseringen 073-027 52 14</a>
     </div>
   </div>
 
@@ -578,14 +535,8 @@ var SYMPTOMS=[
       b.classList.add("active");
       var stilla=document.getElementById("stilla-toggle").getAttribute("aria-checked")==="true";
       window.__smsHref="sms:+46730275214?&body="+encodeURIComponent("Hej! "+sym.t+(stilla?". Bilen står stilla och behöver bogsering.":".")+" Kan ni hjälpa mig? / ");
-      var skel=document.getElementById("result-skeleton"),cont=document.getElementById("result-content");
-      cont.style.visibility="hidden";skel.classList.add("on");
-      setTimeout(function(){
-        document.getElementById("result-title").textContent=sym.r;
-        document.getElementById("result-text").textContent=sym.d+(stilla?" Eftersom bilen står stilla: nödbogsering finns dygnet runt på samma nummer.":"");
-        skel.classList.remove("on");cont.style.visibility="";
-        result.classList.remove("show");void result.offsetWidth;result.classList.add("show");
-      },window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:340);
+      document.getElementById("result-title").textContent=sym.r;
+      document.getElementById("result-text").textContent=sym.d+(stilla?" Eftersom bilen står stilla: nödbogsering finns dygnet runt på samma nummer.":"");
       if(window.innerWidth<900)result.scrollIntoView({behavior:"smooth",block:"nearest"});
     });
     box.appendChild(b);
@@ -644,9 +595,7 @@ var FAQ=[
 
 document.getElementById("year").textContent=new Date().getFullYear();
 
-/* ---- micro-interactions ---- */
-var REDUCED=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var FINE=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+/* ---- page controls ---- */
 
 
 /* dark mode switch */
@@ -662,7 +611,7 @@ var FINE=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
   });
 })();
 
-/* origin-aware menu */
+/* menu */
 (function(){
   var btn=document.getElementById("menu-btn"),pop=document.getElementById("menu-pop");
   function set(open){pop.classList.toggle("open",open);btn.setAttribute("aria-expanded",open);}
@@ -672,150 +621,44 @@ var FINE=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
   document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});
 })();
 
-/* search expand + live service filter */
+/* service search */
 (function(){
-  var box=document.getElementById("search-box"),input=document.getElementById("search-input"),btn=document.getElementById("search-btn");
-  btn.addEventListener("click",function(){
-    if(!box.classList.contains("open")){box.classList.add("open");setTimeout(function(){input.focus();},120);}
-    else if(!input.value){box.classList.remove("open");}
-    else{document.getElementById("tjanster").scrollIntoView({behavior:REDUCED?"auto":"smooth"});}
-  });
+  var input=document.getElementById("search-input");
   input.addEventListener("input",function(){
     var q=input.value.trim().toLowerCase();
     document.querySelectorAll(".svc").forEach(function(el){
       el.classList.toggle("hide",!!q&&el.dataset.text.indexOf(q)===-1);
     });
   });
-  input.addEventListener("keydown",function(e){
-    if(e.key==="Enter"){e.preventDefault();document.getElementById("tjanster").scrollIntoView({behavior:REDUCED?"auto":"smooth"});}
-    if(e.key==="Escape"){input.value="";input.dispatchEvent(new Event("input"));box.classList.remove("open");}
-  });
 })();
 
-/* tap pill glide + filter */
+/* service filter pills */
 (function(){
-  var wrap=document.getElementById("svc-pills"),glider=document.getElementById("pill-glider");
-  function move(pill){glider.style.width=pill.offsetWidth+"px";glider.style.transform="translateX("+pill.offsetLeft+"px)";}
-  var pills=wrap.querySelectorAll(".pill");
+  var pills=document.getElementById("svc-pills").querySelectorAll(".pill");
   pills.forEach(function(pill){
     pill.addEventListener("click",function(){
       pills.forEach(function(x){x.classList.remove("active");});
-      pill.classList.add("active");move(pill);
+      pill.classList.add("active");
       var f=pill.dataset.filter;
       document.querySelectorAll(".svc").forEach(function(el){
         el.classList.toggle("hide",f!=="alla"&&el.dataset.cat!==f);
       });
     });
   });
-  requestAnimationFrame(function(){move(wrap.querySelector(".pill.active"));});
-  window.addEventListener("resize",function(){move(wrap.querySelector(".pill.active"));});
 })();
 
-/* toggle squash */
+/* "bilen står stilla" toggle */
 (function(){
   var t=document.getElementById("stilla-toggle");
   t.addEventListener("click",function(){
-    var on=t.getAttribute("aria-checked")!=="true";
-    t.setAttribute("aria-checked",on);
-    t.classList.remove("squash");void t.offsetWidth;t.classList.add("squash");
+    t.setAttribute("aria-checked",t.getAttribute("aria-checked")!=="true");
   });
 })();
 
-/* button to progress -> SMS */
+/* send fault by SMS */
 (function(){
-  var btn=document.getElementById("send-btn"),label=document.getElementById("send-label"),busy=false;
-  btn.addEventListener("click",function(){
-    if(busy)return;busy=true;
-    label.textContent="Förbereder SMS…";
-    btn.classList.add("loading");
-    setTimeout(function(){
-      label.textContent="Klart, öppnar SMS";
-      setTimeout(function(){
-        window.location.href=window.__smsHref||"sms:+46730275214";
-        btn.classList.remove("loading");label.textContent="Skicka felet via SMS";busy=false;
-      },REDUCED?0:350);
-    },REDUCED?0:780);
-  });
-})();
-
-/* hold to confirm -> call towing */
-(function(){
-  var btn=document.getElementById("hold-btn"),label=document.getElementById("hold-label");
-  var raf=null,start=0,HOLD=900;
-  function frame(now){
-    var p=Math.min(1,(now-start)/HOLD);
-    btn.style.setProperty("--hold",p);
-    if(p>=1){reset();label.textContent="Ringer nödbogseringen…";window.location.href="tel:+46730275214";return;}
-    raf=requestAnimationFrame(frame);
-  }
-  function reset(){if(raf)cancelAnimationFrame(raf);raf=null;btn.classList.remove("holding");btn.style.setProperty("--hold",0);}
-  btn.addEventListener("pointerdown",function(e){
-    e.preventDefault();btn.classList.add("holding");label.textContent="Håll kvar…";
-    start=performance.now();raf=requestAnimationFrame(frame);
-  });
-  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
-    btn.addEventListener(ev,function(){if(raf){reset();label.textContent="Håll inne för att ringa nödbogseringen";}});
-  });
-  btn.addEventListener("click",function(e){e.preventDefault();});
-})();
-
-/* magnetic button */
-(function(){
-  if(!FINE||REDUCED)return;
-  var el=document.getElementById("hero-call");
-  el.addEventListener("pointermove",function(e){
-    var r=el.getBoundingClientRect();
-    var x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;
-    el.style.transition="transform 120ms ease-out";
-    el.style.transform="translate("+(x*10)+"px,"+(y*7)+"px)";
-  });
-  el.addEventListener("pointerleave",function(){
-    el.style.transition="transform 420ms cubic-bezier(0.34,1.56,0.64,1)";
-    el.style.transform="";
-  });
-})();
-
-/* velocity tilt on hero photo */
-(function(){
-  if(!FINE||REDUCED)return;
-  var wrap=document.querySelector(".hero-photo"),img=wrap.querySelector("img");
-  var lastX=0,lastY=0,lastT=0;
-  wrap.addEventListener("pointermove",function(e){
-    var now=performance.now(),dt=Math.max(1,now-lastT);
-    var vx=(e.clientX-lastX)/dt,vy=(e.clientY-lastY)/dt;
-    lastX=e.clientX;lastY=e.clientY;lastT=now;
-    var ry=Math.max(-5,Math.min(5,vx*2.2)),rx=Math.max(-5,Math.min(5,-vy*2.2));
-    img.style.transition="transform 90ms ease-out";
-    img.style.transform="scale(1.04) rotateX("+rx+"deg) rotateY("+ry+"deg)";
-  });
-  wrap.addEventListener("pointerleave",function(){
-    img.style.transition="transform 560ms cubic-bezier(0.23,1,0.32,1)";
-    img.style.transform="";
-  });
-})();
-
-/* liquid heart */
-(function(){
-  var btn=document.getElementById("heart-btn"),level=document.getElementById("heart-level"),label=document.getElementById("heart-label");
-  var saved=false,raf=null;
-  function animate(to){
-    if(raf)cancelAnimationFrame(raf);
-    var from=parseFloat(level.getAttribute("y")),start=performance.now(),DUR=REDUCED?0:650;
-    function frame(now){
-      var p=DUR?Math.min(1,(now-start)/DUR):1;
-      var e=1-Math.pow(1-p,3);
-      var y=from+(to-from)*e+Math.sin(p*Math.PI*3)*(1-p)*1.6;
-      level.setAttribute("y",y);
-      if(p<1)raf=requestAnimationFrame(frame);
-    }
-    raf=requestAnimationFrame(frame);
-  }
-  btn.addEventListener("click",function(){
-    saved=!saved;
-    btn.classList.toggle("saved",saved);
-    btn.setAttribute("aria-pressed",saved);
-    label.textContent=saved?"Sparad":"Spara verkstaden";
-    animate(saved?1:24);
+  document.getElementById("send-btn").addEventListener("click",function(){
+    window.location.href=window.__smsHref||"sms:+46730275214";
   });
 })();
 
