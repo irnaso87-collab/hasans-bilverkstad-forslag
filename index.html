@@ -188,6 +188,7 @@ footer{background:var(--ink);color:#8b95a1;border-top:1px solid #2a2f36;padding:
 .svc-search{display:block;width:min(440px,100%);margin-top:34px;padding:15px 20px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-weight:600}
 .svc-search::placeholder{color:var(--muted)}
 .svc.hide{display:none}
+.svc-empty{margin-top:28px;color:var(--muted);font-weight:600}
 @media(max-width:640px){.top-call{display:none}}
 
 /* status light, social, satellite map */
@@ -232,6 +233,7 @@ html[data-theme="dark"] .hours li.today{background:#1a2436}
 html[data-theme="dark"] .hero-sub{color:#c6d0dd}
 html[data-theme="dark"] .svc-body p{color:#c6d0dd}
 html[data-theme="dark"] .btn-line{border-color:var(--ink);color:var(--ink)}
+html[data-theme="dark"] .result .btn-line{border-color:#fff;color:#fff;background:transparent}
 html[data-theme="dark"] .btn-ink{background:var(--ink);color:#0b0f17}
 html[data-theme="dark"] .pill.active{color:#0b0f17}
 html[data-theme="dark"] .closing{background:#070b12}
@@ -365,6 +367,7 @@ body,.topbar,.visit,.menu-pop,.pills,.socials a,.icon-btn{transition:background-
         <button class="pill" type="button" data-filter="ovrigt">Övrigt</button>
       </div>
       <div class="svc-list" id="services"></div>
+      <p class="svc-empty" id="svc-empty" hidden>Ingen tjänst matchar sökningen. Ring 073-027 52 14 så hjälper verkstaden dig.</p>
     </div>
   </section>
 
@@ -626,9 +629,13 @@ document.getElementById("year").textContent=new Date().getFullYear();
   var input=document.getElementById("search-input");
   input.addEventListener("input",function(){
     var q=input.value.trim().toLowerCase();
+    var visible=0;
     document.querySelectorAll(".svc").forEach(function(el){
-      el.classList.toggle("hide",!!q&&el.dataset.text.indexOf(q)===-1);
+      var hide=!!q&&el.dataset.text.indexOf(q)===-1;
+      el.classList.toggle("hide",hide);
+      if(!hide)visible++;
     });
+    document.getElementById("svc-empty").hidden=visible>0;
   });
 })();
 
