@@ -3,20 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#f4f6f8">
-<script>(function(){try{var t=localStorage.getItem("hasans-theme");if(t!=="light")document.documentElement.dataset.theme="dark";}catch(e){}})();</script>
+<meta name="theme-color" content="#0b0f17">
+<meta name="robots" content="noindex">
+<script>(function(){var t=null;try{t=localStorage.getItem("hasans-theme");}catch(e){}if(t!=="light")document.documentElement.dataset.theme="dark";else document.querySelector('meta[name="theme-color"]').content="#f4f6f8";})();</script>
 <title>Hasans Bilverkstad — bilverkstad i Malmö</title>
 <meta name="description" content="Hasans Bilverkstad på Krusegatan 28 i Malmö. Bilservice, bromsar, datordiagnostik och nödbogsering dygnet runt. Ring 073-027 52 14.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:title" content="Hasans Bilverkstad — bilverkstad i Malmö">
+<meta property="og:description" content="Bilservice, bromsar, datordiagnostik och nödbogsering dygnet runt på Krusegatan 28 i Malmö.">
+<meta property="og:url" content="https://hasanverkstad.irnaso.link/">
+<meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Car_Restoration_Workshop_%28Unsplash%29.jpg/960px-Car_Restoration_Workshop_%28Unsplash%29.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#f4f6f8; --ink:#0d1220; --muted:#4b5568; --line:#dde3ea; --surface:#ffffff;
-  --orange:#c2410c; --orange-dark:#9a3412; --steel:#131c2e; --lime:#65a30d; --green:#1d7a43;
+  --orange:#c2410c; --orange-dark:#9a3412; --steel:#131c2e; --green:#1d7a43; --field:#7b8798; --error:#b42318;
   --ease-out:cubic-bezier(0.23,1,0.32,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font-family:"Manrope",-apple-system,"Segoe UI",sans-serif;line-height:1.55;overflow-x:hidden}
 ::selection{background:var(--orange);color:#fff}
@@ -57,6 +65,7 @@ section{padding:88px 0}
 .btn-orange{background:var(--orange);color:#fff}
 .btn-ink{background:var(--ink);color:#fff}
 .btn-line{border:2px solid var(--ink);color:var(--ink)}
+.closing .btn-on-dark{border-color:#fff;color:#fff}
 .trust{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-weight:600;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 22px}
 .trust b{color:var(--ink)}
 .hero-photo{position:relative;min-height:420px}
@@ -65,9 +74,9 @@ section{padding:88px 0}
 .hero-photo figcaption a{text-decoration:underline;text-underline-offset:2px}
 @media(max-width:900px){
   .hero{grid-template-columns:1fr;min-height:0}
-  .hero-text{padding:52px 22px 44px}
-  .hero-photo{min-height:340px;order:-1;margin-top:0}
-  .hero-photo img{position:relative;height:340px;display:block}
+  .hero-text{padding:36px 22px 40px}
+  .hero-photo{min-width:0;min-height:0}
+  .hero-photo img{position:relative;height:300px;display:block}
 }
 
 /* symptom checker */
@@ -91,6 +100,36 @@ section{padding:88px 0}
 .result .btn-line{border-color:#fff;color:#fff}
 @media(max-width:900px){.result{position:static}}
 
+/* request form */
+.contact{background:var(--surface);border-block:1px solid var(--line)}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.contact-points{list-style:none;margin-top:28px;border-top:2px solid var(--ink)}
+.contact-points li{padding:14px 2px;border-bottom:1px solid var(--line);font-weight:600}
+.contact-points a{border-bottom:2px solid var(--orange)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field{display:grid;gap:7px;align-content:start}
+.field.full,.form-foot{grid-column:1/-1}
+.field label{font-weight:700}
+.field label small{color:var(--muted);font-weight:600}
+.field input,.field select,.field textarea{width:100%;min-height:52px;padding:13px 16px;border:1px solid var(--field);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-weight:600}
+.field textarea{min-height:120px;resize:vertical}
+.field [aria-invalid="true"]{border-color:var(--error);box-shadow:0 0 0 1px var(--error)}
+.field-error{color:var(--error);font-size:.94rem;font-weight:700}
+.field-error:empty{display:none}
+.form-foot .btn{border:none;cursor:pointer}
+.form-foot .btn[disabled]{opacity:.65;cursor:progress}
+.form-note{color:var(--muted);font-size:.94rem;margin-top:16px;max-width:62ch}
+.form-status{margin-top:16px;font-weight:700}
+.form-status:empty{display:none}
+.form-status.bad{color:var(--error)}
+.form-status a{text-decoration:underline;text-underline-offset:3px}
+.form-done h3{font-size:1.9rem;margin-bottom:14px}
+.form-done h3:focus{outline:none}
+.form-done .btn{margin-top:26px;background:none;cursor:pointer}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:36px}}
+@media(max-width:560px){.form{grid-template-columns:1fr}.form-foot .btn{width:100%;justify-content:center}}
+
 /* services */
 .svc-list{margin-top:48px;border-top:2px solid var(--ink)}
 .svc{border-bottom:1px solid var(--line)}
@@ -99,8 +138,9 @@ section{padding:88px 0}
 .svc-head p{color:var(--muted);grid-column:1;grid-row:2;text-align:left}
 .svc-head .plus{grid-column:2;grid-row:1/3;font-size:1.8rem;font-weight:500;color:var(--orange);transition:transform 200ms var(--ease-out)}
 .svc.open .plus{transform:rotate(45deg)}
-.svc-body{max-height:0;overflow:hidden;transition:max-height 280ms var(--ease-out)}
-.svc.open .svc-body{max-height:220px}
+.svc-body,.faq-a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 280ms var(--ease-out),visibility 280ms}
+.svc-body>div,.faq-a>div{overflow:hidden;min-height:0}
+.svc.open .svc-body,.faq-item.open .faq-a{grid-template-rows:1fr;visibility:visible}
 .svc-body p{padding:0 6px 28px;color:#333a42;max-width:68ch;font-size:1.05rem}
 
 /* emergency */
@@ -139,8 +179,6 @@ section{padding:88px 0}
 .faq-q{width:100%;display:flex;justify-content:space-between;gap:20px;background:none;border:none;padding:24px 6px;text-align:left;cursor:pointer;color:var(--ink);font-weight:800;font-size:1.14rem}
 .faq-q .plus{color:var(--orange);font-size:1.5rem;font-weight:500;transition:transform 200ms var(--ease-out)}
 .faq-item.open .plus{transform:rotate(45deg)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height 280ms var(--ease-out)}
-.faq-item.open .faq-a{max-height:200px}
 .faq-a p{padding:0 6px 26px;color:var(--muted);max-width:64ch;font-size:1.05rem}
 
 /* closing */
@@ -157,11 +195,13 @@ footer{background:var(--ink);color:#8b95a1;border-top:1px solid #2a2f36;padding:
 .mb-call{background:var(--orange);color:#fff;box-shadow:0 16px 36px rgba(20,22,26,.3)}
 .mb-map{background:var(--ink);color:#fff}
 @media(max-width:760px){.mobile-bar{display:flex}section{padding:64px 0}}
+body:has(.form :focus) .mobile-bar{display:none}
 
 @media(hover:hover) and (pointer:fine){
   .btn-orange:hover{background:var(--orange-dark)}
   .btn-ink:hover{background:#2a2f36}
   .btn-line:hover{background:var(--ink);color:#fff}
+  .closing .btn-on-dark:hover{background:#fff;color:#0d1220}
   .result .btn-line:hover{background:#fff;color:var(--steel)}
   .sym:hover{background:#fff;padding-left:16px}
   .topnav a:hover{color:var(--ink)}
@@ -190,6 +230,8 @@ footer{background:var(--ink);color:#8b95a1;border-top:1px solid #2a2f36;padding:
 .svc.hide{display:none}
 .svc-empty{margin-top:28px;color:var(--muted);font-weight:600}
 @media(max-width:640px){.top-call{display:none}}
+@media(min-width:821px){#menu-btn{display:none}}
+section[id]{scroll-margin-top:66px}
 
 /* status light, social, satellite map */
 .status .dot{box-shadow:0 0 0 4px rgba(29,122,67,.16)}
@@ -201,9 +243,7 @@ footer{background:var(--ink);color:#8b95a1;border-top:1px solid #2a2f36;padding:
 .socials a:active{transform:scale(.93)}
 .socials .soc-ig:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border-color:transparent}
 .socials .soc-fb:hover{background:#1877f2;color:#fff;border-color:transparent}
-.socials .soc-tt:hover{background:#000;color:#fff;border-color:transparent}
 .socials .soc-wa:hover{background:#25d366;color:#fff;border-color:transparent}
-.socials-note{color:var(--muted);font-size:.9rem;margin-top:12px;font-weight:600}
 .map-frame{margin-top:44px;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 48px rgba(20,22,26,.14)}
 .map-frame iframe{display:block;width:100%;height:420px;border:0}
 @media(max-width:640px){.map-frame iframe{height:320px}}
@@ -215,7 +255,7 @@ html[data-theme="dark"] .theme-btn .ic-sun{display:block}
 html[data-theme="dark"] .theme-btn .ic-moon{display:none}
 html[data-theme="dark"]{
   --paper:#0b0f17; --ink:#eef2f7; --muted:#a7b2c2; --line:#232d3d; --surface:#121927;
-  --steel:#182238; --orange:#ea580c; --orange-dark:#c2410c;
+  --steel:#182238; --orange:#ea580c; --orange-dark:#c2410c; --field:#64748b; --error:#ff9b8f;
 }
 html[data-theme="dark"] body{background:var(--paper);color:var(--ink)}
 html[data-theme="dark"] .topbar{background:rgba(11,15,23,.92)}
@@ -284,6 +324,7 @@ body,.topbar,.visit,.menu-pop,.pills,.socials a,.icon-btn{transition:background-
     <a class="logo" href="#top">Hasans <em>Bilverkstad</em></a>
     <nav class="topnav">
       <a href="#fel">Vad är fel?</a>
+      <a href="#kontakt">Förfrågan</a>
       <a href="#tjanster">Tjänster</a>
       <a href="#om">Om verkstaden</a>
       <a href="#besok">Öppettider</a>
@@ -296,6 +337,7 @@ body,.topbar,.visit,.menu-pop,.pills,.socials a,.icon-btn{transition:background-
       <button class="icon-btn" id="menu-btn" type="button" aria-label="Meny" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
       <nav class="menu-pop" id="menu-pop">
         <a href="#fel">Vad är fel på bilen?</a>
+        <a href="#kontakt">Skicka en förfrågan</a>
         <a href="#tjanster">Tjänster</a>
         <a href="#om">Om verkstaden</a>
         <a href="#besok">Öppettider &amp; väg hit</a>
@@ -327,27 +369,27 @@ body,.topbar,.visit,.menu-pop,.pills,.socials a,.icon-btn{transition:background-
       </p>
     </div>
     <figure class="hero-photo">
-      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Car_Restoration_Workshop_%28Unsplash%29.jpg/960px-Car_Restoration_Workshop_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20170814221325" alt="Mekaniker arbetar under en upplyft bil i en verkstad">
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Car_Restoration_Workshop_%28Unsplash%29.jpg/960px-Car_Restoration_Workshop_%28Unsplash%29.jpg" width="960" height="640" fetchpriority="high" alt="Mekaniker på knä vid en bil i en verkstad">
     </figure>
   </div>
 
   <section id="fel">
     <div class="wrap">
       <h2 class="sec-title">Vad har hänt med bilen?</h2>
-      <p class="sec-lead">Välj det som stämmer bäst, så ser du direkt vilken tjänst det handlar om. Du kan skicka felet till verkstaden med ett tryck.</p>
+      <p class="sec-lead">Välj det som stämmer bäst, så ser du direkt vilken tjänst det handlar om. Sedan ringer du eller skickar felet som en förfrågan.</p>
       <div class="toggle-row">
         <button class="switch" id="stilla-toggle" type="button" role="switch" aria-checked="false" aria-label="Bilen står stilla"><span class="knob"></span></button>
         <span>Bilen står stilla<small>Slå på om den inte går att köra, så tar vi med bogsering.</small></span>
       </div>
       <div class="fel-grid">
         <div class="sym-list" id="symptoms"></div>
-        <div class="result" id="result">
+        <div class="result" id="result" aria-live="polite">
           <div id="result-content">
-            <h3 id="result-title">Börja till vänster</h3>
+            <h3 id="result-title">Välj ett fel i listan</h3>
             <p id="result-text">Tryck på det fel som liknar ditt. Här får du veta vad verkstaden gör åt det och hur du når dem snabbast.</p>
             <div class="cta-row">
               <a class="btn btn-orange" href="tel:+46730275214">Ring verkstaden</a>
-              <button class="btn btn-line" id="send-btn" type="button">Skicka felet via SMS</button>
+              <a class="btn btn-line" id="send-btn" href="#kontakt">Skicka en förfrågan</a>
             </div>
           </div>
         </div>
@@ -355,7 +397,60 @@ body,.topbar,.visit,.menu-pop,.pills,.socials a,.icon-btn{transition:background-
     </div>
   </section>
 
-  <section id="tjanster" style="padding-top:0">
+  <section class="contact" id="kontakt">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 class="sec-title">Skicka en förfrågan</h2>
+        <p class="sec-lead">Beskriv felet och lämna ditt nummer, så kan verkstaden ringa upp dig.</p>
+        <ul class="contact-points">
+          <li>Bråttom? Ring <a href="tel:+46730275214">073-027 52 14</a></li>
+          <li>Bogsering finns dygnet runt, per telefon</li>
+        </ul>
+      </div>
+      <div>
+        <form class="form" id="lead-form" action="https://n8n.irnaso.link/webhook/lead-test" method="post" novalidate>
+          <div class="field">
+            <label for="f-name">Namn</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="e-name">
+            <span class="field-error" id="e-name"></span>
+          </div>
+          <div class="field">
+            <label for="f-phone">Telefon</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="24" required aria-describedby="e-phone">
+            <span class="field-error" id="e-phone"></span>
+          </div>
+          <div class="field">
+            <label for="f-service">Vad gäller det?</label>
+            <select id="f-service" name="service"></select>
+          </div>
+          <div class="field">
+            <label for="f-reg">Registreringsnummer <small>(valfritt)</small></label>
+            <input id="f-reg" type="text" autocomplete="off" autocapitalize="characters" maxlength="10">
+          </div>
+          <div class="field full">
+            <label for="f-message">Beskriv felet</label>
+            <textarea id="f-message" name="message" rows="4" maxlength="1000" required aria-describedby="e-message"></textarea>
+            <span class="field-error" id="e-message"></span>
+          </div>
+          <div class="hp" aria-hidden="true"><label>Lämna tomt <input id="f-website" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <div class="form-foot">
+            <button class="btn btn-orange" id="lead-submit" type="submit">Skicka förfrågan</button>
+            <p class="form-status" id="form-status" role="status"></p>
+            <p class="form-note">Uppgifterna används bara för att svara på din förfrågan.</p>
+            <!-- DEMO: ta bort raden nedan när verkstaden själv tar emot förfrågningarna -->
+            <p class="form-note"><b>Det här är ett förslag på ny hemsida.</b> Formuläret går till den som har byggt förslaget, inte till verkstaden. Ring om du behöver hjälp med bilen.</p>
+          </div>
+        </form>
+        <div class="form-done" id="form-done" hidden>
+          <h3 tabindex="-1" id="form-done-title">Tack, förfrågan är skickad.</h3>
+          <p class="sec-lead">Är det bråttom, ring <a href="tel:+46730275214"><b>073-027 52 14</b></a>.</p>
+          <button class="btn btn-line" id="form-again" type="button">Skicka en till</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tjanster">
     <div class="wrap">
       <h2 class="sec-title">Det här görs på Krusegatan 28</h2>
       <p class="sec-lead">Tjänsterna är verkstadens egna. Priser sätts efter felet, så ring och beskriv problemet och få besked om nästa steg innan arbetet börjar.</p>
@@ -418,11 +513,8 @@ body,.topbar,.visit,.menu-pop,.pills,.socials a,.icon-btn{transition:background-
           <div class="socials" aria-label="Sociala medier">
             <a class="soc-ig" href="https://www.instagram.com/hasansbilverkstad" target="_blank" rel="noopener" data-social="instagram" aria-label="Instagram: @hasansbilverkstad" title="Instagram @hasansbilverkstad"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4Zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></svg></a>
             <a class="soc-fb" href="https://www.facebook.com/920385158063737" target="_blank" rel="noopener" data-social="facebook" aria-label="Facebook: Hasans Bilverkstad" title="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg></a>
-            <a class="soc-tt" href="#" data-social="tiktok" aria-label="TikTok (länkas snart)" title="TikTok – länkas snart"><svg viewBox="0 0 24 24"><path d="M19.6 6.3a5 5 0 0 1-3.5-4.1V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.7V9.4a6.3 6.3 0 1 0 5.4 6.3V8.6a8.3 8.3 0 0 0 4.8 1.5V6.7c-.5 0-.9-.1-1.3-.4Z"/></svg></a>
             <a class="soc-wa" href="https://wa.me/46730275214" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></a>
           </div>
-          <p class="socials-note">Följ verkstaden – kontona länkas här när de är igång.</p>
-
         </div>
       </div>
       <div class="map-frame">
@@ -444,7 +536,7 @@ body,.topbar,.visit,.menu-pop,.pills,.socials a,.icon-btn{transition:background-
       <p>Beskriv felet så får du besked om nästa steg. Står bilen stilla ordnas bogsering, dygnet runt.</p>
       <div class="cta-row">
         <a class="btn btn-orange" href="tel:+46730275214">073-027 52 14</a>
-        <a class="btn btn-line" style="border-color:#fff;color:#fff" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Hasans+Bilverkstad%2C+Krusegatan+28%2C+Malm%C3%B6">Hitta hit</a>
+        <a class="btn btn-line btn-on-dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Hasans+Bilverkstad%2C+Krusegatan+28%2C+Malm%C3%B6">Hitta hit</a>
       </div>
     </div>
   </div>
@@ -466,10 +558,17 @@ body,.topbar,.visit,.menu-pop,.pills,.socials a,.icon-btn{transition:background-
 <script>
 var HOURS=[[10,18],[10,18],[10,18],[10,18],[10,18],[9,16],null];
 var DAYS=["Måndag","Tisdag","Onsdag","Torsdag","Fredag","Lördag","Söndag"];
-var today=(new Date().getDay()+6)%7;
+/* Verkstadens tid, oavsett var besökaren befinner sig */
+var MALMO=(function(){
+  var p={};
+  new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Stockholm",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"})
+    .formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
+  return {day:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(p.weekday),mins:+p.hour*60+ +p.minute};
+})();
+var today=MALMO.day;
 
 (function(){
-  var now=new Date(),mins=now.getHours()*60+now.getMinutes(),h=HOURS[today];
+  var mins=MALMO.mins,h=HOURS[today];
   var dot=document.getElementById("status-dot"),txt=document.getElementById("status-text");
   function fmt(m){return Math.floor(m/60)+"."+("0"+(m%60)).slice(-2);}
   if(h&&mins>=h[0]*60&&mins<720){
@@ -522,28 +621,89 @@ var SYMPTOMS=[
   d:"Ljuddämpare och avgassystem repareras på verkstaden. Ring och beskriv ljudet, så får du besked om nästa steg."},
  {icon:"steer",t:"Bilen drar åt sidan",s:"Eller styrningen känns lös",
   r:"Styrning och fjädring",
-  d:"Styrning och suspension gås igenom på verkstaden. Känns bilen ostadig i fart ska du ringa innan du kör långt."},
+  d:"Styrning och fjädring gås igenom på verkstaden. Känns bilen ostadig i fart ska du ringa innan du kör långt."},
  {icon:"wrench",t:"Dags för service",s:"Eller du vill värdera bilen",
   r:"Bilservice och bilvärdering",
   d:"Vanlig bilservice görs på Krusegatan 28, och verkstaden gör även bilvärdering och arbete med automatväxellådor."}
 ];
 (function(){
   var box=document.getElementById("symptoms"),result=document.getElementById("result");
+  var toggle=document.getElementById("stilla-toggle"),send=document.getElementById("send-btn");
+  var select=document.getElementById("f-service"),message=document.getElementById("f-message");
+  var current=null,prefill="";
+  SYMPTOMS.map(function(x){return x.t;}).concat("Annat").forEach(function(t){select.add(new Option(t,t));});
+  select.value="Annat";
+  function stilla(){return toggle.getAttribute("aria-checked")==="true";}
+  function render(){
+    if(!current)return;
+    document.getElementById("result-title").textContent=current.r;
+    document.getElementById("result-text").textContent=current.d+(stilla()?" Eftersom bilen står stilla: nödbogsering finns dygnet runt på samma nummer.":"");
+  }
   SYMPTOMS.forEach(function(sym){
     var b=document.createElement("button");
-    b.className="sym";b.type="button";
+    b.className="sym";b.type="button";b.setAttribute("aria-pressed","false");
     b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[sym.icon]+'</svg><span><b>'+sym.t+'</b><span>'+sym.s+'</span></span><span class="arrow" aria-hidden="true">→</span>';
     b.addEventListener("click",function(){
-      box.querySelectorAll(".sym").forEach(function(x){x.classList.remove("active");});
-      b.classList.add("active");
-      var stilla=document.getElementById("stilla-toggle").getAttribute("aria-checked")==="true";
-      window.__smsHref="sms:+46730275214?&body="+encodeURIComponent("Hej! "+sym.t+(stilla?". Bilen står stilla och behöver bogsering.":".")+" Kan ni hjälpa mig? / ");
-      document.getElementById("result-title").textContent=sym.r;
-      document.getElementById("result-text").textContent=sym.d+(stilla?" Eftersom bilen står stilla: nödbogsering finns dygnet runt på samma nummer.":"");
+      box.querySelectorAll(".sym").forEach(function(x){x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",x===b);});
+      current=sym;render();
       if(window.innerWidth<900)result.scrollIntoView({behavior:"smooth",block:"nearest"});
     });
     box.appendChild(b);
   });
+  toggle.addEventListener("click",function(){toggle.setAttribute("aria-checked",!stilla());render();});
+  send.addEventListener("click",function(){
+    if(current)select.value=current.t;
+    /* skriv aldrig över något kunden själv har skrivit */
+    if(message.value===prefill){
+      prefill=(current?current.t+". ":"")+(stilla()?"Bilen står stilla och behöver bogsering. ":"");
+      message.value=prefill;
+    }
+  });
+})();
+
+/* request form */
+(function(){
+  var form=document.getElementById("lead-form"),btn=document.getElementById("lead-submit");
+  var status=document.getElementById("form-status"),done=document.getElementById("form-done");
+  var f={name:document.getElementById("f-name"),phone:document.getElementById("f-phone"),message:document.getElementById("f-message")};
+  var checks={
+    name:function(v){return v?"":"Skriv ditt namn.";},
+    phone:function(v){var n=v.replace(/\D/g,"").length;return !v?"Skriv ditt telefonnummer.":/^[+\d\s()\-\/.]+$/.test(v)&&n>=7&&n<=15?"":"Kontrollera telefonnumret, till exempel 070-123 45 67.";},
+    message:function(v){return v?"":"Beskriv kort vad som är fel.";}
+  };
+  function check(k){
+    var msg=checks[k](f[k].value.trim());
+    document.getElementById("e-"+k).textContent=msg;
+    if(msg)f[k].setAttribute("aria-invalid","true");else f[k].removeAttribute("aria-invalid");
+    return !msg;
+  }
+  Object.keys(f).forEach(function(k){f[k].addEventListener("input",function(){if(f[k].hasAttribute("aria-invalid"))check(k);});});
+  function finish(){form.reset();document.getElementById("f-service").value="Annat";form.hidden=true;done.hidden=false;document.getElementById("form-done-title").focus();}
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(btn.disabled)return;
+    status.textContent="";status.className="form-status";
+    var bad=Object.keys(f).filter(function(k){return !check(k);});
+    if(bad.length){f[bad[0]].focus();return;}
+    if(document.getElementById("f-website").value){finish();return;}
+    var reg=document.getElementById("f-reg").value.trim().toUpperCase();
+    /* URLSearchParams ger en enkel CORS-förfrågan utan preflight */
+    var data=new URLSearchParams({
+      name:f.name.value.trim(),phone:f.phone.value.trim(),
+      service:document.getElementById("f-service").value,
+      message:f.message.value.trim()+(reg?" (Regnr: "+reg+")":"")
+    });
+    var ctrl=new AbortController(),timer=setTimeout(function(){ctrl.abort();},15000);
+    btn.disabled=true;btn.textContent="Skickar…";
+    fetch(form.action,{method:"POST",body:data,signal:ctrl.signal}).then(function(r){
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      finish();
+    }).catch(function(){
+      status.className="form-status bad";
+      status.innerHTML='Vi kunde inte bekräfta att förfrågan kom fram. Ring <a href="tel:+46730275214">073-027 52 14</a> i stället.';
+    }).then(function(){clearTimeout(timer);btn.disabled=false;btn.textContent="Skicka förfrågan";});
+  });
+  document.getElementById("form-again").addEventListener("click",function(){done.hidden=true;form.hidden=false;f.name.focus();});
 })();
 
 var SERVICES=[
@@ -553,22 +713,24 @@ var SERVICES=[
   d:"Verkstadens specialitet enligt den egna tjänstelistan. Svag pedal, ljud vid inbromsning eller ABS-lampa är skäl att ringa direkt."},
  {cat:"ovrigt",t:"Avgassystem",s:"Ljuddämpare och avgassystem.",
   d:"Mullrande ljud, skrammel eller läckage under bilen åtgärdas på verkstaden på Krusegatan."},
- {cat:"ovrigt",t:"Styrning & fjädring",s:"Styrning och suspension.",
+ {cat:"ovrigt",t:"Styrning & fjädring",s:"Genomgång och reparation av styrning och fjädring.",
   d:"Drar bilen åt sidan eller känns styrningen lös gås styrning och fjädring igenom innan det blir ett säkerhetsproblem."},
- {cat:"ovrigt",t:"Automatväxellåda, SRS & bilvärdering",s:"Tre tjänster som många små verkstäder inte tar.",
+ {cat:"ovrigt",t:"Automatväxellåda, SRS & bilvärdering",s:"Växellåda, krockkudde och värdering av bilen.",
   d:"Arbete med automatväxellådor, SRS-service och bilvärdering finns på verkstadens egen tjänstelista. Ring och beskriv vad du behöver."}
 ];
 (function(){
   var box=document.getElementById("services");
   SERVICES.forEach(function(svc){
     var d=document.createElement("article");
-    d.className="svc";d.dataset.cat=svc.cat;d.dataset.text=(svc.t+" "+svc.s).toLowerCase();
-    d.innerHTML='<button class="svc-head" type="button"><h3>'+svc.t+'</h3><span class="plus" aria-hidden="true">+</span><p>'+svc.s+'</p></button>'+
-      '<div class="svc-body"><p>'+svc.d+'</p></div>';
+    d.className="svc";d.dataset.cat=svc.cat;d.dataset.text=(svc.t+" "+svc.s+" "+svc.d).toLowerCase();
+    d.innerHTML='<button class="svc-head" type="button" aria-expanded="false"><h3>'+svc.t+'</h3><span class="plus" aria-hidden="true">+</span><p>'+svc.s+'</p></button>'+
+      '<div class="svc-body"><div><p>'+svc.d+'</p></div></div>';
     d.querySelector(".svc-head").addEventListener("click",function(){
       var open=d.classList.contains("open");
-      box.querySelectorAll(".svc").forEach(function(x){x.classList.remove("open");});
-      if(!open)d.classList.add("open");
+      box.querySelectorAll(".svc").forEach(function(x){
+        var on=x===d&&!open;
+        x.classList.toggle("open",on);x.querySelector(".svc-head").setAttribute("aria-expanded",on);
+      });
     });
     box.appendChild(d);
   });
@@ -585,12 +747,14 @@ var FAQ=[
   FAQ.forEach(function(f){
     var d=document.createElement("div");
     d.className="faq-item";
-    d.innerHTML='<button class="faq-q" type="button"><span>'+f.q+'</span><span class="plus" aria-hidden="true">+</span></button>'+
-      '<div class="faq-a"><p>'+f.a+'</p></div>';
+    d.innerHTML='<button class="faq-q" type="button" aria-expanded="false"><span>'+f.q+'</span><span class="plus" aria-hidden="true">+</span></button>'+
+      '<div class="faq-a"><div><p>'+f.a+'</p></div></div>';
     d.querySelector(".faq-q").addEventListener("click",function(){
       var open=d.classList.contains("open");
-      box.querySelectorAll(".faq-item").forEach(function(x){x.classList.remove("open");});
-      if(!open)d.classList.add("open");
+      box.querySelectorAll(".faq-item").forEach(function(x){
+        var on=x===d&&!open;
+        x.classList.toggle("open",on);x.querySelector(".faq-q").setAttribute("aria-expanded",on);
+      });
     });
     box.appendChild(d);
   });
@@ -598,13 +762,14 @@ var FAQ=[
 
 document.getElementById("year").textContent=new Date().getFullYear();
 
-/* ---- page controls ---- */
-
-
 /* dark mode switch */
 (function(){
   var btn=document.getElementById("theme-btn");
-  function sync(){btn.setAttribute("aria-pressed",document.documentElement.dataset.theme==="dark");}
+  function sync(){
+    var dark=document.documentElement.dataset.theme==="dark";
+    btn.setAttribute("aria-pressed",dark);
+    document.querySelector('meta[name="theme-color"]').content=dark?"#0b0f17":"#f4f6f8";
+  }
   sync();
   btn.addEventListener("click",function(){
     var dark=document.documentElement.dataset.theme!=="dark";
@@ -624,48 +789,25 @@ document.getElementById("year").textContent=new Date().getFullYear();
   document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});
 })();
 
-/* service search */
+/* service search + filter, tillsammans */
 (function(){
-  var input=document.getElementById("search-input");
-  input.addEventListener("input",function(){
-    var q=input.value.trim().toLowerCase();
-    var visible=0;
+  var input=document.getElementById("search-input"),filter="alla";
+  var pills=document.getElementById("svc-pills").querySelectorAll(".pill");
+  function apply(){
+    var q=input.value.trim().toLowerCase(),visible=0;
     document.querySelectorAll(".svc").forEach(function(el){
-      var hide=!!q&&el.dataset.text.indexOf(q)===-1;
+      var hide=(!!q&&el.dataset.text.indexOf(q)===-1)||(filter!=="alla"&&el.dataset.cat!==filter);
       el.classList.toggle("hide",hide);
       if(!hide)visible++;
     });
     document.getElementById("svc-empty").hidden=visible>0;
-  });
-})();
-
-/* service filter pills */
-(function(){
-  var pills=document.getElementById("svc-pills").querySelectorAll(".pill");
+  }
+  input.addEventListener("input",apply);
   pills.forEach(function(pill){
     pill.addEventListener("click",function(){
-      pills.forEach(function(x){x.classList.remove("active");});
-      pill.classList.add("active");
-      var f=pill.dataset.filter;
-      document.querySelectorAll(".svc").forEach(function(el){
-        el.classList.toggle("hide",f!=="alla"&&el.dataset.cat!==f);
-      });
+      pills.forEach(function(x){x.classList.toggle("active",x===pill);});
+      filter=pill.dataset.filter;apply();
     });
-  });
-})();
-
-/* "bilen står stilla" toggle */
-(function(){
-  var t=document.getElementById("stilla-toggle");
-  t.addEventListener("click",function(){
-    t.setAttribute("aria-checked",t.getAttribute("aria-checked")!=="true");
-  });
-})();
-
-/* send fault by SMS */
-(function(){
-  document.getElementById("send-btn").addEventListener("click",function(){
-    window.location.href=window.__smsHref||"sms:+46730275214";
   });
 })();
 
